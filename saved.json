@@ -109,6 +109,21 @@
   "why": "",
   "img": ""
  },
+ "brands/wow-momo": {
+  "order": 18,
+  "name": "Wow! Momo",
+  "category": "Dining",
+  "floor": "Lower Ground",
+  "unit": "Shop 09",
+  "logo": "img/up/my4avl9x-a20cfa2d.png",
+  "intro": "Momos, steamed, fried and baked. Started in Kolkata in 2008.",
+  "offers": [
+   "Steamed and fried momos",
+   "Meals and sides"
+  ],
+  "why": "",
+  "img": ""
+ },
  "site/contact": {
   "phone": "+91 7450009700",
   "instagram": "https://www.instagram.com/thechandigarhwalk?fqnt=bWF0YjZ5YWxrYTdw&utm_source=qr"
