@@ -47,6 +47,18 @@
   "why": "",
   "img": ""
  },
+ "brands/chennai-maratha": {
+  "order": 14,
+  "name": "Chennai Maratha",
+  "category": "Dining",
+  "floor": "Lower Ground",
+  "unit": "Shop 17",
+  "logo": "img/l/chennai-maratha.webp",
+  "intro": "Indian food on the lower ground floor.",
+  "offers": [],
+  "why": "",
+  "img": ""
+ },
  "brands/coffee-bean": {
   "order": 3,
   "name": "The Coffee Bean & Tea Leaf",
@@ -91,6 +103,22 @@
    "Vegetarian meals",
    "Sweets and gift boxes",
    "Packed snacks for the road"
+  ],
+  "why": "",
+  "img": ""
+ },
+ "brands/levis": {
+  "order": 15,
+  "name": "Levi’s",
+  "category": "Fashion",
+  "floor": "Upper Ground and First Floor",
+  "unit": "Shop 18",
+  "logo": "img/l/levis.webp",
+  "intro": "Jeans and denim, from the company founded in 1853.",
+  "offers": [
+   "Jeans",
+   "Jackets",
+   "T-shirts and shirts"
   ],
   "why": "",
   "img": ""
