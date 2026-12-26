@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 13,
+  "order": 12,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -231,7 +231,7 @@
   "img": ""
  },
  "brands/skechers": {
-  "order": 12,
+  "order": 13,
   "name": "Skechers",
   "category": "Footwear",
   "floor": "To be confirmed",
