@@ -1,6 +1,6 @@
 {
  "brands/adidas": {
-  "order": 10,
+  "order": 11,
   "name": "adidas",
   "category": "Sports",
   "floor": "Upper Ground and First Floor",
@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 11,
+  "order": 10,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
