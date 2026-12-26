@@ -231,7 +231,7 @@
   "img": ""
  },
  "brands/super-donuts": {
-  "order": 13,
+  "order": 12,
   "name": "Super Donuts",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -261,7 +261,7 @@
   "img": ""
  },
  "brands/us-polo-assn": {
-  "order": 12,
+  "order": 13,
   "name": "U.S. Polo Assn.",
   "category": "Fashion",
   "floor": "Upper Ground and First Floor",
