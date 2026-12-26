@@ -156,7 +156,7 @@
   "img": ""
  },
  "brands/pizza-hut": {
-  "order": 17,
+  "order": 16,
   "name": "Pizza Hut",
   "category": "Dining",
   "floor": "Upper Ground",
@@ -293,7 +293,7 @@
   "img": ""
  },
  "brands/us-polo-assn": {
-  "order": 16,
+  "order": 17,
   "name": "U.S. Polo Assn.",
   "category": "Fashion",
   "floor": "Upper Ground and First Floor",
