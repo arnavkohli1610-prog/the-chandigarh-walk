@@ -96,7 +96,7 @@
   "img": ""
  },
  "brands/puma": {
-  "order": 6,
+  "order": 7,
   "name": "Puma",
   "category": "Sports",
   "floor": "To be confirmed",
@@ -155,7 +155,7 @@
   "img": ""
  },
  "brands/subway": {
-  "order": 7,
+  "order": 6,
   "name": "Subway",
   "category": "Dining",
   "floor": "Upper Ground",
