@@ -48,7 +48,7 @@
   "img": ""
  },
  "brands/chennai-maratha": {
-  "order": 12,
+  "order": 11,
   "name": "Chennai Maratha",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -199,7 +199,7 @@
   "img": ""
  },
  "brands/skechers": {
-  "order": 11,
+  "order": 12,
   "name": "Skechers",
   "category": "Footwear",
   "floor": "To be confirmed",
