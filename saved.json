@@ -156,7 +156,7 @@
   "img": ""
  },
  "brands/pizza-hut": {
-  "order": 16,
+  "order": 15,
   "name": "Pizza Hut",
   "category": "Dining",
   "floor": "Upper Ground",
@@ -188,7 +188,7 @@
   "img": ""
  },
  "brands/raymond": {
-  "order": 15,
+  "order": 16,
   "name": "Raymond",
   "category": "Fashion",
   "floor": "Upper Ground and First Floor",
