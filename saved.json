@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 16,
+  "order": 15,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -124,7 +124,7 @@
   "img": ""
  },
  "brands/levis": {
-  "order": 15,
+  "order": 16,
   "name": "Levi’s",
   "category": "Fashion",
   "floor": "Upper Ground and First Floor",
