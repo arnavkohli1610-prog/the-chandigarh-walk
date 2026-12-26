@@ -1,4 +1,20 @@
 {
+ "brands/adidas": {
+  "order": 6,
+  "name": "adidas",
+  "category": "Sports",
+  "floor": "Upper Ground and First Floor",
+  "unit": "Shops 37 and 38",
+  "logo": "img/l/adidas.webp",
+  "intro": "Sportswear and shoes from Germany, since 1949.",
+  "offers": [
+   "Running and training shoes",
+   "Sportswear",
+   "Accessories"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/bikanervala": {
   "order": 1,
   "name": "Bikanervala",
@@ -155,7 +171,7 @@
   "img": ""
  },
  "brands/subway": {
-  "order": 6,
+  "order": 5,
   "name": "Subway",
   "category": "Dining",
   "floor": "Upper Ground",
