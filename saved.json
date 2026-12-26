@@ -139,7 +139,7 @@
   "img": ""
  },
  "brands/skechers": {
-  "order": 7,
+  "order": 8,
   "name": "Skechers",
   "category": "Footwear",
   "floor": "To be confirmed",
@@ -150,6 +150,22 @@
    "Walking shoes",
    "Sports shoes",
    "Kids’ shoes"
+  ],
+  "why": "",
+  "img": ""
+ },
+ "brands/subway": {
+  "order": 7,
+  "name": "Subway",
+  "category": "Dining",
+  "floor": "Upper Ground",
+  "unit": "Shop 06",
+  "logo": "img/l/subway.webp",
+  "intro": "Sandwiches, wraps and salads.",
+  "offers": [
+   "Subs",
+   "Wraps and salads",
+   "Vegetarian options"
   ],
   "why": "",
   "img": ""
