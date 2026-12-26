@@ -127,6 +127,22 @@
   "why": "",
   "img": ""
  },
+ "brands/raymond": {
+  "order": 10,
+  "name": "Raymond",
+  "category": "Fashion",
+  "floor": "Upper Ground and First Floor",
+  "unit": "Shops 15 to 17",
+  "logo": "img/l/raymond.webp",
+  "intro": "Suiting, shirts and tailoring. An Indian name since 1925.",
+  "offers": [
+   "Suits and shirts",
+   "Fabrics",
+   "Made to measure"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/shangz": {
   "order": 13,
   "name": "Shangz",
@@ -201,7 +217,7 @@
   "img": ""
  },
  "brands/the-new-shop": {
-  "order": 10,
+  "order": 9,
   "name": "The New Shop",
   "category": "Everyday",
   "floor": "Upper Ground",
