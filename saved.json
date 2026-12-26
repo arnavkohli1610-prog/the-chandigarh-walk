@@ -1,4 +1,20 @@
 {
+ "brands/bikanervala": {
+  "order": 3,
+  "name": "Bikanervala",
+  "category": "Dining",
+  "floor": "Upper Ground and First Floor",
+  "unit": "Units BK-01 to BK-03",
+  "logo": "img/l/bikanervala.webp",
+  "intro": "Sweets, chaat and North Indian vegetarian food.",
+  "offers": [
+   "Vegetarian meals",
+   "Chaat",
+   "Sweets and namkeen"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/blue-tokai": {
   "order": 1,
   "name": "Blue Tokai",
@@ -32,7 +48,7 @@
   "img": ""
  },
  "brands/dominos": {
-  "order": 3,
+  "order": 4,
   "name": "Domino’s",
   "category": "Dining",
   "floor": "Upper Ground",
