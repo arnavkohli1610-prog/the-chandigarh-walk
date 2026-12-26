@@ -229,7 +229,7 @@ cv.addEventListener('pointermove', e => {
   }
   if (!drag || drag.id !== e.pointerId) return; const p = at(e);
   /* the dots under a finger can be heard: one note for every short stretch */
-  drag.run = (drag.run || 0) + Math.hypot(e.clientX - (drag.px ?? drag.x0), e.clientY - (drag.py ?? drag.y0)); drag.px = e.clientX; drag.py = e.clientY; if (drag.run > 34) { drag.run = 0; heard(e.clientX, 0); } spot.tx = p.x; spot.ty = p.y; drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0));
+  drag.run = (drag.run || 0) + Math.hypot(e.clientX - (drag.px ?? drag.x0), e.clientY - (drag.py ?? drag.y0)); drag.px = e.clientX; drag.py = e.clientY; if (drag.run > 34) { drag.run = 0; /* a thumb that scrolls up or down plays nothing */ if (e.pointerType === 'mouse' || Math.abs(e.clientX - drag.x0) > 1.4 * Math.abs(e.clientY - drag.y0)) heard(e.clientX, 0); } spot.tx = p.x; spot.ty = p.y; drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0));
 });
 const heard = (x, tap) => dispatchEvent(new CustomEvent('tcwdots', {detail: {x: Math.max(0, Math.min(1, x / innerWidth)), tap}}));
 function up(e) {

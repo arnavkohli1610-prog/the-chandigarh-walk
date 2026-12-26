@@ -116,7 +116,7 @@ visit:{
 events:{
  title:'What’s on',text:'',emptyTitle:'No events yet',emptyText:'We are still building. Opening dates and events will be listed here.',newsTitle:'News',items:[]},
 contact:{
- title:'Contact',text:'Ask about a shop, a brand or the project.',phone:'+91 84350 00097',email:'thechandigarhwalk@gmail.com',whatsapp:'',instagram:'',kinds:['A shop','Brand partnership','Broker enquiry','Something else'],
+ title:'Contact',text:'Ask about a shop, a brand or the project.',phone:'+91 74500 09700',email:'thechandigarhwalk@gmail.com',whatsapp:'',instagram:'',kinds:['A shop','Brand partnership','Broker enquiry','Something else'],
  legal:'The project is under construction and its RERA registration is in process. We are not taking bookings or payments.'},
 /* the smaller page tops, the menus, the buttons, the footer: everything that is not a page of its own */
 listing:{

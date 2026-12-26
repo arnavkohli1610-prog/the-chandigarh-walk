@@ -254,7 +254,7 @@ function loop(){raf=0;const y=scrollY,past=route!=='home'||y>edge()-60;bar.class
 addEventListener('scroll',()=>{raf=raf||requestAnimationFrame(loop)},{passive:true});
 $('#menu .mx').onclick=()=>$('#menu').close();
 /* skip the opening */
-$('#skip').onclick=async()=>{cover.classList.add('on');await wait(330);if(root.classList.contains('wait')){/* still loading: the website opens without the street above it */root.classList.replace('wait','past');if(window.TCWScroll)TCWScroll.rest(true);window.__hold=true}scrollTo({top:fly.offsetTop+edge(),behavior:'instant'});window.TCWScroll&&TCWScroll.settle();ly=scrollY;loop();bar.classList.remove('up');tuck(false);await wait(120);cover.classList.remove('on')};
+$('#skip').onclick=async()=>{cover.classList.add('on');await wait(330);if(root.classList.contains('wait')){/* still loading: the website opens without the street above it */root.classList.replace('wait','past');if(window.TCWScroll)TCWScroll.rest(true);window.__hold=true}if(window.TCWScroll)TCWScroll.free();scrollTo({top:fly.offsetTop+edge(),behavior:'instant'});window.TCWScroll&&TCWScroll.settle();ly=scrollY;loop();bar.classList.remove('up');tuck(false);await wait(120);cover.classList.remove('on')};
 /* the same for the keyboard: the first link on the page leads past the opening, or past the menu on other pages */
 $('.skip').onclick=async ev=>{ev.preventDefault();if(route==='home')await $('#skip').onclick();view.focus({preventScroll:true})};
 /* the street is whole (or cannot be made): the page gets its full height. For someone who skipped ahead and is reading, the street is put back above without moving what they are looking at, and only once their finger and the page are still */
