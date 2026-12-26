@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 19,
+  "order": 17,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -151,6 +151,22 @@
    "Shirts",
    "Suits",
    "Shoes and accessories"
+  ],
+  "why": "",
+  "img": ""
+ },
+ "brands/pizza-hut": {
+  "order": 18,
+  "name": "Pizza Hut",
+  "category": "Dining",
+  "floor": "Upper Ground",
+  "unit": "Shop 44",
+  "logo": "img/l/pizza-hut.webp",
+  "intro": "Pizza, pasta and sides. Started in Kansas in 1958.",
+  "offers": [
+   "Pizzas",
+   "Pasta",
+   "Sides and desserts"
   ],
   "why": "",
   "img": ""
@@ -325,7 +341,7 @@
   "img": ""
  },
  "brands/wow-momo": {
-  "order": 18,
+  "order": 19,
   "name": "Wow! Momo",
   "category": "Dining",
   "floor": "Lower Ground",
