@@ -156,7 +156,7 @@
   "img": ""
  },
  "brands/raymond": {
-  "order": 11,
+  "order": 12,
   "name": "Raymond",
   "category": "Fashion",
   "floor": "Upper Ground and First Floor",
@@ -231,7 +231,7 @@
   "img": ""
  },
  "brands/super-donuts": {
-  "order": 12,
+  "order": 11,
   "name": "Super Donuts",
   "category": "Dining",
   "floor": "Lower Ground",
