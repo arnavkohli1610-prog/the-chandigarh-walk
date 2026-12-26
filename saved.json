@@ -93,6 +93,22 @@
   "why": "",
   "img": ""
  },
+ "brands/van-heusen": {
+  "order": 20,
+  "name": "Van Heusen",
+  "category": "Fashion",
+  "floor": "First Floor",
+  "unit": "Shop 25",
+  "logo": "img/up/my4avvb9-50bb41a3.jpg",
+  "intro": "Work and formal clothing.",
+  "offers": [
+   "Shirts",
+   "Suits and blazers",
+   "Trousers"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/vero-moda": {
   "order": 19,
   "name": "Vero Moda",
