@@ -7,6 +7,7 @@ Website of The Chandigarh Walk, an open-air high street on NH-205 between Kurali
 - `index.html`: the home page with the 3D street
 - All other `.html` files: one page for each section, brand and news story
 - `content.js`: all the words on the website
+- `saved.json`: what was changed later. It is laid over `content.js`
 - `img`, `g`, `p`, `t`, `tl`: pictures, 3D shapes and surfaces
 
 ## Opening it on a computer

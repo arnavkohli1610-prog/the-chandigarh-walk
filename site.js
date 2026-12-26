@@ -9,7 +9,8 @@ const real=h=>{const[a,b]=String(h).replace(/[\/-]/,'/').split('/'),f=fileOf(a,b
 /* less motion: asked of the device, or chosen on this website */
 const still0=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=still0||root.classList.contains('calm');
 const e=s=>String(s??'').replace(/NH-(?=\d)/g,HERE?'NH-':'NH\u2060-\u2060').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const src=u=>/^(img\/[\w\/.-]+|\/_blob\/[\w-]+)$/.test(u||'')?u:'img/r/fountain-2000.webp',vid=u=>/^(img\/[\w\/.-]+\.mp4|\/_blob\/[\w-]+)$/.test(u||'')?u:'',web=u=>/^https:\/\//.test(u||'')?e(u):'',bw=k=>e(S.buttons[k]||TCW_CONTENT.buttons[k]),ln=x=>e(x).replace(/\n/g,'<br>');
+/* added: pictures that were uploaded a moment ago and are not on the server yet */
+const added=u=>(window.TCWFresh||{})[u]||u,src=u=>/^img\/[\w\/.-]+$/.test(u||'')?added(u):'img/r/fountain-2000.webp',vid=u=>/^img\/[\w\/.-]+\.mp4$/.test(u||'')?added(u):'',web=u=>/^https:\/\//.test(u||'')?e(u):'',bw=k=>e(S.buttons[k]||TCW_CONTENT.buttons[k]),ln=x=>e(x).replace(/\n/g,'<br>');
 const S=structuredClone(TCW_CONTENT),L={brands:structuredClone(TCW_BRANDS),posts:structuredClone(TCW_POSTS),gallery:structuredClone(TCW_GALLERY)};
 const list=k=>L[k].filter(x=>!x.hidden).sort((a,b)=>(a.order??99)-(b.order??99));
 /* pictures: the site's own come in two sizes */
@@ -328,6 +329,10 @@ const redraw=()=>{if($('dialog[open]')||view.contains(document.activeElement)&&/
 /* everything on the page, drawn again */
 const paint=()=>{chrome();redraw();mark(route.split('/')[0])};
 window.TCWSite={S,L,DEF:{S:TCW_CONTENT,brands:TCW_BRANDS,posts:TCW_POSTS,gallery:TCW_GALLERY},src,redraw,paint,goHome,/* the pages with an address of their own */files:()=>['',...new Set(Object.keys(FILES).map(k=>fileOf(k))),...list('brands').map(b=>fileOf('brands',b.id)).filter(f=>/^brand-/.test(f)),...list('posts').map(p=>fileOf('blog',p.id)).filter(f=>/^news-/.test(f))],still(v){if(route!=='home'||!window.TCWScroll)return;TCWScroll.rest(v);if(v)window.__hold=true;else TCWScroll.settle()},plan:{U,FL,COL,W,H,use,sz},db:null,seen:{},changed:null};
+/* what was changed after the website was made is kept in saved.json: words by page, brands, news and pictures. It is laid over the words in content.js */
+TCWSite.lay=D=>{const J=JSON.stringify;let ch=0;for(const k in TCW_CONTENT){const n={...structuredClone(TCW_CONTENT[k]),...structuredClone(D['site/'+k]||{})};if(J(n)!==J(S[k])){S[k]=n;ch=1}}
+ for(const k of['brands','posts','gallery']){const m=new Map(TCWSite.DEF[k].map(x=>[x.id,structuredClone(x)]));for(const p in D)if(p.startsWith(k+'/')){const id=p.slice(k.length+1);m.set(id,{...(m.get(id)||{}),...structuredClone(D[p]),id})}const n=[...m.values()];if(J(n)!==J(L[k])){L[k]=n;ch=1}}if(ch)paint();return ch};
+TCWSite.ready=fetch('saved.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(D=>TCWSite.lay(D&&typeof D==='object'?D:{})).catch(()=>0);
 
 /* the 3D rests while another page is open. Old links to the 3D street open the home page */
 addEventListener('tcw3d',()=>{if(route!=='home')window.__hold=true;unlock(1)});addEventListener('tcwfail',()=>unlock(0));
