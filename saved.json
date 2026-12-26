@@ -1,6 +1,6 @@
 {
  "brands/adidas": {
-  "order": 8,
+  "order": 9,
   "name": "adidas",
   "category": "Sports",
   "floor": "Upper Ground and First Floor",
@@ -140,7 +140,7 @@
   "img": ""
  },
  "brands/puma": {
-  "order": 9,
+  "order": 10,
   "name": "Puma",
   "category": "Sports",
   "floor": "To be confirmed",
@@ -231,7 +231,7 @@
   "img": ""
  },
  "brands/super-donuts": {
-  "order": 10,
+  "order": 8,
   "name": "Super Donuts",
   "category": "Dining",
   "floor": "Lower Ground",
