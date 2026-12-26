@@ -47,6 +47,18 @@
   "why": "",
   "img": ""
  },
+ "brands/shangz": {
+  "order": 13,
+  "name": "Shangz",
+  "category": "Dining",
+  "floor": "Lower Ground",
+  "unit": "Shop 04",
+  "logo": "img/up/my4c8vcn-a2c94f59.jpg",
+  "intro": "Asian food",
+  "offers": [],
+  "why": "",
+  "img": ""
+ },
  "brands/shree": {
   "order": 16,
   "name": "Shree",
