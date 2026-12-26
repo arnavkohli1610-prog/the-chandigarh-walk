@@ -55,8 +55,8 @@ function shape(n) {
 }
 function field(n) { const p = new Int16Array(n * 4), r = new Uint8Array(n * 4); for (let i = 0; i < n * 4; i++) { p[i] = rnd() * 32767; r[i] = rnd() * 256; } return [p, r]; }
 onmessage = e => { const o = e.data[0] === 'dunes' ? field(e.data[1]) : shape(e.data[1]); postMessage(o, o.map(a => a.buffer)); };`;
-const maker = new Worker(URL.createObjectURL(new Blob([`const K=${K},MID=${MID},HALF=${HALF},RANGE=${RANGE},D=${D},FOLD=${FOLD},BOX=${JSON.stringify(BOX)},PIECES=${JSON.stringify(PIECES)};` + MAKE], {type: 'text/javascript'})));
-const make = kind => new Promise(ok => { maker.onmessage = e => ok(e.data); maker.postMessage([kind, MAX[kind]]); });
+const makers = () => new Worker(URL.createObjectURL(new Blob([`const K=${K},MID=${MID},HALF=${HALF},RANGE=${RANGE},D=${D},FOLD=${FOLD},BOX=${JSON.stringify(BOX)},PIECES=${JSON.stringify(PIECES)};` + MAKE], {type: 'text/javascript'})));
+const make = (w, kind) => new Promise((ok, no) => { w.onmessage = e => ok(e.data); w.onerror = no; w.postMessage([kind, MAX[kind]]); });
 const U = {time: {value: 0}, rise: {value: 0}, turn: {value: new T.Matrix3()}, fold: {value: new T.Vector2()}, px: {value: 1}, far: {value: 40}, spread: {value: new T.Vector2(1, 1)},
   half_: {value: new T.Vector2(7, 15)}, back: {value: 0},
   finger: {value: new T.Vector4(0, 0, 0, 0)}, pull: {value: new T.Vector2()}, wave: {value: [0,1,2,3].map(() => new T.Vector4(0, 0, 99, 0))}, thin: {value: 1}};
@@ -275,14 +275,20 @@ function step(dt) {
   if (!still && !drag && form >= 1 && (quiet -= dt) < 0) ring((rnd() - .5) * 7, -4, .22);
   U.fold.value.set(still ? .6 : now * .33, 0);
 }
-function draw() { size(); for (const p of parts) p.m.visible = p.kind === 'dust' ? form > .9 : p.kind === 'dunes' ? form > .16 && U.back.value > 0 : true; front.visible = form > .2 && U.back.value > 0; R.setRenderTarget(mist); R.render(fogS, cam); R.setRenderTarget(null); R.render(scene, cam); }
+let gone = false;
+function draw() { if (gone) return; size(); for (const p of parts) p.m.visible = p.kind === 'dust' ? form > .9 : p.kind === 'dunes' ? form > .16 && U.back.value > 0 : true; front.visible = form > .2 && U.back.value > 0; R.setRenderTarget(mist); R.render(fogS, cam); R.setRenderTarget(null); R.render(scene, cam); }
 let last = 0, run = 0;
 function tick(t) { if (!run) return; const ms = last ? t - last : 16; last = t; judge(ms); step(Math.min(.05, ms / 1000)); draw(); requestAnimationFrame(tick); }
 document.addEventListener('visibilitychange', () => go());
 const pause = () => new Promise(r => setTimeout(r, 40));
 /* sent to the graphics chip one part at a time */
-const ready = (async () => { for (const [k, code, s] of [['symbol', SYMBOL, 1], ['dunes', DUNES, .36], ['dust', DUST, .20]]) { add(k, code, await make(k), s); size(); amount(); if (!on) { U.rise.value = .5; U.back.value = 1; draw(); U.rise.value = 0; U.back.value = 0; R.clear(); } await pause(); } maker.terminate(); })();
+const ready = (async () => { const maker = makers(); for (const [k, code, s] of [['symbol', SYMBOL, 1], ['dunes', DUNES, .36], ['dust', DUST, .20]]) { add(k, code, await make(maker, k), s); size(); amount(); if (!on) { U.rise.value = .5; U.back.value = 1; draw(); U.rise.value = 0; U.back.value = 0; R.clear(); } await pause(); } maker.terminate(); })();
+/* a tablet takes the graphics chip back when other apps need it. The dots gave their numbers away, so they are laid out once more when it returns. Until then nothing is drawn, and the scroll goes on as if they were there */
+let turnNo = 0;
+const told_ = () => dispatchEvent(new Event('tcwgone'));
+cv.addEventListener('webglcontextlost', () => { gone = true; turnNo++; told_(); });
+cv.addEventListener('webglcontextrestored', async () => { const my = turnNo; try { await ready; const w = makers(); for (const p of parts) { const d = await make(w, p.kind), A = p.m.geometry.attributes; if (my !== turnNo) { w.terminate(); return; } A.dot4.array = d[0]; A.seed.array = d[1]; if (d[2]) A.face.array = d[2]; } w.terminate(); gone = false; W = 0; if (on) draw(); go(); told_(); } catch (e) { /* the navy and the gold drawing stay */ } });
 const go = () => { const v = on && !asleep && !document.hidden; if (v && !run) { run = 1; last = 0; requestAnimationFrame(tick); } else if (!v) run = 0; };
 /* set(k, b): how far the scroll wants the dots, 0 to 1, and how much of the navy has come in. Drawn as long as there is something to see. sleep(true): it has scrolled out of sight, so stop drawing but stay as it is */
-window.TCWDots = {ready, set(k, b = 1) { amt = k; U.back.value = b; const v = k > 0 || form > .004; if (v === on) return; on = v; if (on) { quiet = 3; size(); step(.001); draw(); } else { form = 0; vel = 0; tell(false); } go(); }, /* gone at once, for a jump back to the street */ clear() { amt = form = vel = 0; on = false; tell(false); go(); }, sleep(v) { if (v === asleep) return; asleep = v; go(); }, turnBy, state: () => ({pose: pose.toArray().map(x => +x.toFixed(3)), press: +press.toFixed(2), rings: next, now: +now.toFixed(2), one: !!drag, turning: !!turning}), hold() { run = 0; }, to(s, l, f) { level = l || level; W = 0; while (now < s) step(.03); if (f !== undefined) { form = U.rise.value = f; } draw(); }, form: () => +form.toFixed(3), count: () => parts.reduce((a, p) => a + p.m.geometry.drawRange.count, 0), size};
+window.TCWDots = {ready, get gone() { return gone; }, set(k, b = 1) { amt = k; U.back.value = b; const v = k > 0 || form > .004; if (v === on) return; on = v; if (on) { quiet = 3; size(); step(.001); draw(); } else { form = 0; vel = 0; tell(false); } go(); }, /* gone at once, for a jump back to the street */ clear() { amt = form = vel = 0; on = false; tell(false); go(); }, sleep(v) { if (v === asleep) return; asleep = v; go(); }, turnBy, state: () => ({pose: pose.toArray().map(x => +x.toFixed(3)), press: +press.toFixed(2), rings: next, now: +now.toFixed(2), one: !!drag, turning: !!turning}), hold() { run = 0; }, to(s, l, f) { level = l || level; W = 0; while (now < s) step(.03); if (f !== undefined) { form = U.rise.value = f; } draw(); }, form: () => +form.toFixed(3), count: () => parts.reduce((a, p) => a + p.m.geometry.drawRange.count, 0), size};
 }

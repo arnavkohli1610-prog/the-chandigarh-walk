@@ -44,8 +44,10 @@ function paint(tall){/* twice as many pixels as it covers on the screen: fewer l
  const t=new THREE.CanvasTexture(c);t.anisotropy=16;return[t,c.height/W]}
 function hang(){if(!word)return;const v=stage.offsetHeight||innerHeight,asp=innerWidth/v,tall=asp<1,p=pose(0);if(word.tall!==tall){word.tall=tall;const[t,r]=paint(tall);word.material.map&&word.material.map.dispose();word.material.map=t;word.material.needsUpdate=true;word.r=r}
  /* square to the camera, its foot just under the line where the sky begins */
- const k=new THREE.PerspectiveCamera(),c=A.V(p[0],p[1],p[2]),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3();k.position.copy(c);k.lookAt(A.V(p[3],p[4],p[5]));k.updateMatrixWorld();k.matrixWorld.extractBasis(X,Y,Z);const wd=2*NAME.at*Math.tan(A.fitFov(p[6])*Math.PI/360)*asp*(1-2*edge()/innerWidth),sky=NAME.at*Z.y/Y.y;
- word.scale.set(wd,wd*word.r,1);word.quaternion.copy(k.quaternion);word.position.copy(c).addScaledVector(Z,-NAME.at).addScaledVector(Y,sky-wd*word.r*(tall?NAME.sink:NAME.wide));word.userData={at:word.position.clone(),up:Y.clone().multiplyScalar(wd*word.r)};lift(rise)}
+ const k=new THREE.PerspectiveCamera(),c=A.V(p[0],p[1],p[2]),X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3();k.position.copy(c);k.lookAt(A.V(p[3],p[4],p[5]));k.updateMatrixWorld();k.matrixWorld.extractBasis(X,Y,Z);const half=NAME.at*Math.tan(A.fitFov(p[6])*Math.PI/360),full=2*half*asp*(1-2*edge()/innerWidth),sky=NAME.at*Z.y/Y.y,sit=tall?NAME.sink:NAME.wide;
+ /* on a phone held sideways there is little sky: the name gets smaller there, so it never runs into the bar above it */
+ const wd=Math.min(full,Math.max(full*.5,(half*(1-2*58/v)-sky)/(word.r*(1-sit))));
+ word.scale.set(wd,wd*word.r,1);word.quaternion.copy(k.quaternion);word.position.copy(c).addScaledVector(Z,-NAME.at).addScaledVector(X,(wd-full)/2).addScaledVector(Y,sky-wd*word.r*sit);word.userData={at:word.position.clone(),up:Y.clone().multiplyScalar(wd*word.r)};lift(rise)}
 /* k: 0 below the roofs, 1 in its place */
 function lift(k){rise=k;if(!word||!word.userData.at)return;word.position.copy(word.userData.at).addScaledVector(word.userData.up,-(1-k)*.62);word.updateMatrixWorld()}
 const edge=()=>say[0].offsetLeft||22;
@@ -59,14 +61,16 @@ function words(){let most=0;LINES.forEach((l,i)=>{if(!i)return;const a=soft(l[0]
 const FONT=Promise.resolve(window.TCWFonts).then(()=>document.fonts&&Promise.all(['700 90px Montserrat','600 40px Montserrat'].map(f=>document.fonts.load(f)))).catch(()=>{});
 window.TCWReady=()=>{A=window.TCWapp;if(!calm)enter=1;return sky().catch(()=>{})};
 addEventListener('tcw3d',()=>setTimeout(arrive,(window.TCW_LIFT||0)+190));
+/* the dots went away or came back: the navy behind them stays either way */
+addEventListener('tcwgone',()=>{if(A&&!off)show()});
 addEventListener('tcwsymbol',e=>sign.classList.toggle('on',e.detail));
 /* once the pages cover the opening, the dots rest too */
 let near=true;new IntersectionObserver(e=>{near=e[0].isIntersecting;if(sym)sym.sleep(!near);if(A&&!off)show()}).observe(way);
 /* the dots lie over the live sky: at first only their light is added to it, then the navy closes in behind them, and from then on the street rests. Thrown back up, they first let go of the symbol */
 function show(){words();if(u>.2)symbol();const m=clamp((u-DOTS)/(STOP-DOTS)),form=sym?sym.form():0;
  /* a phone that is still making the dots simply sees the sky turn navy */
- const n=calm?(u>.5?1:0):Math.max(soft(NIGHT[0],NIGHT[1],u),soft(.30,.55,form)),on=!!sym&&(m>0||form>.004);put(night,sym?0:n);named();
- if(sym){sym.set(m,n);sym.sleep(!near)}put(dots,on?1:0);
+ const n=calm?(u>.5?1:0):Math.max(soft(NIGHT[0],NIGHT[1],u),soft(.30,.55,form)),on=!!sym&&(m>0||form>.004);put(night,sym&&!sym.gone?0:n);named();
+ if(sym)try{sym.set(m,n);sym.sleep(!near)}catch(e){/* without the dots the gold drawing stands in, and the page goes on */sym=null;lost=true;put(night,n);window.TCWDiag&&TCWDiag.note('error','Dots: '+e.message)}put(dots,on&&sym?1:0);
  const d=calm?(m>=1?1:0):clamp((u-STOP-.006)/(1-STOP-.006));if(lead._d!==d){lead._d=d;lead.style.transform=`scaleY(${d.toFixed(3)})`}
  window.__hold=n>=1;document.getElementById('c').style.visibility=n>=1?'hidden':'visible'}
 /* the camera hangs on the scroll by a spring that never overshoots: it gathers speed and slows down instead of jumping to a new speed at every notch of a wheel. The step is exact, so it feels the same at 30, 60 or 120 pictures a second */
@@ -92,5 +96,7 @@ addEventListener('tcw3d',()=>{A=window.TCWapp;A.ctl.enabled=false;A.ctl.enableDa
 addEventListener('tcwcalm',e=>{calm=e.detail;enter=0;if(!A)return;if(A.motion)A.motion(!calm);way.style.height=calm?'300vh':'';if(!off){size();u=goal;at()}});
 /* straight to a place, without the way there */
 const at=()=>{vel=0;was=-1;if(u<DOTS&&sym)sym.clear();aim();show()};
-window.TCWScroll={/* before a jump past the opening: the small stop at the symbol lets go, or it would catch the jump */free(){brake(false)},relabel(){if(word){word.tall=null;hang();A.redraw()}},settle(){if(!A||off)return;where();u=goal;at()},rest(v){off=v;flyH=0;if(v)brake(false);if(!v&&A){A.ctl.enabled=false;A.ctl.enableDamping=false;A.ctl.maxPolarAngle=Math.PI;A.ctl.minDistance=.1;A.ctl.maxDistance=5000;size();u=goal;at()}},get u(){return u},get moving(){return !!raf||performance.now()-seen<320},now,share,jump(v){enter=0;u=goal=v;at()},symbol,pose,FLY,STOP,get state(){return{vh,fv,form:sym?sym.form():-1,goal}}};
+window.TCWScroll={/* before a jump past the opening: the small stop at the symbol lets go, or it would catch the jump */free(){brake(false)},relabel(){if(word){word.tall=null;hang();A.redraw()}},settle(){if(!A||off)return;where();u=goal;at()},rest(v){off=v;flyH=0;if(v)brake(false);if(!v&&A){A.ctl.enabled=false;A.ctl.enableDamping=false;A.ctl.maxPolarAngle=Math.PI;A.ctl.minDistance=.1;A.ctl.maxDistance=5000;size();u=goal;at()}},get u(){return u},get moving(){return !!raf||performance.now()-seen<320},now,share,jump(v){enter=0;u=goal=v;at()},symbol,pose,FLY,STOP,/* back to a place in the street that was left before */place(g,up){if(!A||off)return;brake(false);enter=0;scrollTo({top:Math.round(g>=1&&up!=null?top+flyH-up:top+back(g)*vh),behavior:'instant'});where();u=goal;at()},get state(){return{vh,fv,form:sym?sym.form():-1,goal}}};
+/* whatever goes wrong in here, the page itself stays usable */
+for(const k of['free','relabel','settle','rest','now','jump','place']){const f=TCWScroll[k];TCWScroll[k]=(...a)=>{try{return f(...a)}catch(e){window.TCWDiag&&TCWDiag.note('error','Scroll '+k+': '+e.message)}}}
 }
