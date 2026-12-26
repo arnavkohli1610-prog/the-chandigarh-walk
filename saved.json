@@ -140,7 +140,7 @@
   "img": ""
  },
  "brands/puma": {
-  "order": 8,
+  "order": 9,
   "name": "Puma",
   "category": "Sports",
   "floor": "To be confirmed",
@@ -172,7 +172,7 @@
   "img": ""
  },
  "brands/shangz": {
-  "order": 9,
+  "order": 8,
   "name": "Shangz",
   "category": "Dining",
   "floor": "Lower Ground",
