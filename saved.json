@@ -15,8 +15,24 @@
   "why": "",
   "img": ""
  },
- "brands/dominos": {
+ "brands/coffee-bean": {
   "order": 2,
+  "name": "The Coffee Bean & Tea Leaf",
+  "category": "Dining",
+  "floor": "Upper Ground",
+  "unit": "Shops 04 and 05",
+  "logo": "img/l/cbtl.webp",
+  "intro": "Coffee and tea from a California café company founded in 1963.",
+  "offers": [
+   "Coffee",
+   "Loose-leaf teas",
+   "Iced drinks"
+  ],
+  "why": "",
+  "img": ""
+ },
+ "brands/dominos": {
+  "order": 3,
   "name": "Domino’s",
   "category": "Dining",
   "floor": "Upper Ground",
