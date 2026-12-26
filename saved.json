@@ -47,6 +47,21 @@
   "why": "",
   "img": ""
  },
+ "brands/shree": {
+  "order": 16,
+  "name": "Shree",
+  "category": "Fashion",
+  "floor": "Upper Ground",
+  "unit": "Shop 20",
+  "logo": "img/up/my4ax9be-e005389e.jpg",
+  "intro": "Indian wear for women.",
+  "offers": [
+   "Kurtas",
+   "Ethnic sets"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/skechers": {
   "order": 7,
   "name": "Skechers",
