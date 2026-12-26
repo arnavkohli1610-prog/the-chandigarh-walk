@@ -1,4 +1,20 @@
 {
+ "brands/blue-tokai": {
+  "order": 2,
+  "name": "Blue Tokai",
+  "category": "Dining",
+  "floor": "To be confirmed",
+  "unit": "",
+  "logo": "img/up/my4amhwr-3fbdb284.png",
+  "intro": "Coffee from Indian estates, roasted in India. Started in 2013.",
+  "offers": [
+   "Fresh coffee",
+   "Beans to take home",
+   "Bakes"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/louis-philippe": {
   "order": 21,
   "name": "Louis Philippe",
