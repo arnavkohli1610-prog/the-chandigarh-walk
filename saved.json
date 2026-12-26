@@ -63,6 +63,22 @@
   "why": "",
   "img": ""
  },
+ "brands/the-new-shop": {
+  "order": 10,
+  "name": "The New Shop",
+  "category": "Everyday",
+  "floor": "Upper Ground",
+  "unit": "Shop 03",
+  "logo": "img/up/my4ate9e-480b0c8c.jpg",
+  "intro": "A convenience store for travellers and neighbours.",
+  "offers": [
+   "Snacks and drinks",
+   "Daily essentials",
+   "Travel items"
+  ],
+  "why": "",
+  "img": ""
+ },
  "site/contact": {
   "phone": "+91 7450009700",
   "instagram": "https://www.instagram.com/thechandigarhwalk?fqnt=bWF0YjZ5YWxrYTdw&utm_source=qr"
