@@ -31,6 +31,22 @@
   "why": "",
   "img": ""
  },
+ "brands/puma": {
+  "order": 6,
+  "name": "Puma",
+  "category": "Sports",
+  "floor": "To be confirmed",
+  "unit": "",
+  "logo": "img/up/my4ao6nq-fdfdbe97.jpg",
+  "intro": "Sport and street shoes and clothing from Germany, since 1948.",
+  "offers": [
+   "Shoes",
+   "Sportswear",
+   "Bags and accessories"
+  ],
+  "why": "",
+  "img": ""
+ },
  "site/contact": {
   "phone": "+91 7450009700",
   "instagram": "https://www.instagram.com/thechandigarhwalk?fqnt=bWF0YjZ5YWxrYTdw&utm_source=qr"
