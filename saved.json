@@ -187,7 +187,7 @@
   "img": ""
  },
  "brands/subway": {
-  "order": 4,
+  "order": 5,
   "name": "Subway",
   "category": "Dining",
   "floor": "Upper Ground",
@@ -217,7 +217,7 @@
   "img": ""
  },
  "brands/the-new-shop": {
-  "order": 5,
+  "order": 4,
   "name": "The New Shop",
   "category": "Everyday",
   "floor": "Upper Ground",
