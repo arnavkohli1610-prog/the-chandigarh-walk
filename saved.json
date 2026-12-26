@@ -156,7 +156,7 @@
   "img": ""
  },
  "brands/pizza-hut": {
-  "order": 15,
+  "order": 14,
   "name": "Pizza Hut",
   "category": "Dining",
   "floor": "Upper Ground",
@@ -231,7 +231,7 @@
   "img": ""
  },
  "brands/skechers": {
-  "order": 14,
+  "order": 15,
   "name": "Skechers",
   "category": "Footwear",
   "floor": "To be confirmed",
