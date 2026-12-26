@@ -1,6 +1,6 @@
 {
  "brands/bikanervala": {
-  "order": 3,
+  "order": 2,
   "name": "Bikanervala",
   "category": "Dining",
   "floor": "Upper Ground and First Floor",
@@ -32,7 +32,7 @@
   "img": ""
  },
  "brands/coffee-bean": {
-  "order": 2,
+  "order": 3,
   "name": "The Coffee Bean & Tea Leaf",
   "category": "Dining",
   "floor": "Upper Ground",
