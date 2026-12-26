@@ -124,7 +124,7 @@
   "img": ""
  },
  "brands/levis": {
-  "order": 17,
+  "order": 18,
   "name": "Levi’s",
   "category": "Fashion",
   "floor": "Upper Ground and First Floor",
@@ -156,7 +156,7 @@
   "img": ""
  },
  "brands/pizza-hut": {
-  "order": 18,
+  "order": 17,
   "name": "Pizza Hut",
   "category": "Dining",
   "floor": "Upper Ground",
