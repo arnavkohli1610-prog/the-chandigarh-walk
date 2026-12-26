@@ -1,6 +1,6 @@
 {
  "brands/adidas": {
-  "order": 11,
+  "order": 12,
   "name": "adidas",
   "category": "Sports",
   "floor": "Upper Ground and First Floor",
@@ -172,7 +172,7 @@
   "img": ""
  },
  "brands/puma": {
-  "order": 12,
+  "order": 13,
   "name": "Puma",
   "category": "Sports",
   "floor": "To be confirmed",
@@ -341,7 +341,7 @@
   "img": ""
  },
  "brands/wow-momo": {
-  "order": 13,
+  "order": 11,
   "name": "Wow! Momo",
   "category": "Dining",
   "floor": "Lower Ground",
