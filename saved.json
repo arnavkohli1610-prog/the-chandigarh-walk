@@ -1,6 +1,6 @@
 {
  "brands/adidas": {
-  "order": 6,
+  "order": 7,
   "name": "adidas",
   "category": "Sports",
   "floor": "Upper Ground and First Floor",
@@ -64,7 +64,7 @@
   "img": ""
  },
  "brands/dominos": {
-  "order": 5,
+  "order": 6,
   "name": "Domino’s",
   "category": "Dining",
   "floor": "Upper Ground",
@@ -217,7 +217,7 @@
   "img": ""
  },
  "brands/the-new-shop": {
-  "order": 7,
+  "order": 5,
   "name": "The New Shop",
   "category": "Everyday",
   "floor": "Upper Ground",
