@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 21,
+  "order": 20,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -293,7 +293,7 @@
   "img": ""
  },
  "brands/van-heusen": {
-  "order": 20,
+  "order": 21,
   "name": "Van Heusen",
   "category": "Fashion",
   "floor": "First Floor",
