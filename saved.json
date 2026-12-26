@@ -47,6 +47,22 @@
   "why": "",
   "img": ""
  },
+ "brands/skechers": {
+  "order": 7,
+  "name": "Skechers",
+  "category": "Footwear",
+  "floor": "To be confirmed",
+  "unit": "",
+  "logo": "img/up/my4aohxf-ee46c7cb.png",
+  "intro": "Comfort shoes for walking, work and sport. Started in California in 1992.",
+  "offers": [
+   "Walking shoes",
+   "Sports shoes",
+   "Kids’ shoes"
+  ],
+  "why": "",
+  "img": ""
+ },
  "site/contact": {
   "phone": "+91 7450009700",
   "instagram": "https://www.instagram.com/thechandigarhwalk?fqnt=bWF0YjZ5YWxrYTdw&utm_source=qr"
