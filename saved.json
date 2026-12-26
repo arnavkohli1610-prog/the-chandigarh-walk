@@ -1,6 +1,6 @@
 {
  "brands/bikanervala": {
-  "order": 2,
+  "order": 1,
   "name": "Bikanervala",
   "category": "Dining",
   "floor": "Upper Ground and First Floor",
@@ -16,7 +16,7 @@
   "img": ""
  },
  "brands/blue-tokai": {
-  "order": 1,
+  "order": 2,
   "name": "Blue Tokai",
   "category": "Dining",
   "floor": "To be confirmed",
