@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 10,
+  "order": 11,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -341,7 +341,7 @@
   "img": ""
  },
  "brands/wow-momo": {
-  "order": 11,
+  "order": 10,
   "name": "Wow! Momo",
   "category": "Dining",
   "floor": "Lower Ground",
