@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 12,
+  "order": 11,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -172,7 +172,7 @@
   "img": ""
  },
  "brands/puma": {
-  "order": 11,
+  "order": 12,
   "name": "Puma",
   "category": "Sports",
   "floor": "To be confirmed",
