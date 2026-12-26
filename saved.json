@@ -171,7 +171,7 @@
   "img": ""
  },
  "brands/skechers": {
-  "order": 8,
+  "order": 9,
   "name": "Skechers",
   "category": "Footwear",
   "floor": "To be confirmed",
@@ -217,7 +217,7 @@
   "img": ""
  },
  "brands/the-new-shop": {
-  "order": 9,
+  "order": 8,
   "name": "The New Shop",
   "category": "Everyday",
   "floor": "Upper Ground",
