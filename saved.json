@@ -63,6 +63,20 @@
   "why": "",
   "img": ""
  },
+ "brands/super-donuts": {
+  "order": 12,
+  "name": "Super Donuts",
+  "category": "Dining",
+  "floor": "Lower Ground",
+  "unit": "Shop 05",
+  "logo": "img/up/my4atr0u-0e57a014.jpg",
+  "intro": "Doughnuts.",
+  "offers": [
+   "Doughnuts"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/the-new-shop": {
   "order": 10,
   "name": "The New Shop",
