@@ -172,7 +172,7 @@
   "img": ""
  },
  "brands/shangz": {
-  "order": 12,
+  "order": 11,
   "name": "Shangz",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -256,6 +256,22 @@
    "Snacks and drinks",
    "Daily essentials",
    "Travel items"
+  ],
+  "why": "",
+  "img": ""
+ },
+ "brands/us-polo-assn": {
+  "order": 12,
+  "name": "U.S. Polo Assn.",
+  "category": "Fashion",
+  "floor": "Upper Ground and First Floor",
+  "unit": "Shop 07",
+  "logo": "img/l/uspa.webp",
+  "intro": "Casual clothing. The official brand of the United States Polo Association.",
+  "offers": [
+   "Polo shirts",
+   "Denim and casualwear",
+   "Accessories"
   ],
   "why": "",
   "img": ""
