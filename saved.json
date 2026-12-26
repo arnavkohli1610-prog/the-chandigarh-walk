@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 17,
+  "order": 16,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -216,7 +216,7 @@
   "img": ""
  },
  "brands/shree": {
-  "order": 16,
+  "order": 17,
   "name": "Shree",
   "category": "Fashion",
   "floor": "Upper Ground",
