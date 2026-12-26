@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 20,
+  "order": 19,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -309,7 +309,7 @@
   "img": ""
  },
  "brands/vero-moda": {
-  "order": 19,
+  "order": 20,
   "name": "Vero Moda",
   "category": "Fashion",
   "floor": "Upper Ground",
