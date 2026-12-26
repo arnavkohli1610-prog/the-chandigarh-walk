@@ -64,7 +64,7 @@
   "img": ""
  },
  "brands/dominos": {
-  "order": 6,
+  "order": 5,
   "name": "Domino’s",
   "category": "Dining",
   "floor": "Upper Ground",
@@ -187,7 +187,7 @@
   "img": ""
  },
  "brands/subway": {
-  "order": 5,
+  "order": 6,
   "name": "Subway",
   "category": "Dining",
   "floor": "Upper Ground",
