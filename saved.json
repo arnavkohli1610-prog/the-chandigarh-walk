@@ -1,6 +1,6 @@
 {
  "brands/blue-tokai": {
-  "order": 2,
+  "order": 1,
   "name": "Blue Tokai",
   "category": "Dining",
   "floor": "To be confirmed",
@@ -16,7 +16,7 @@
   "img": ""
  },
  "brands/dominos": {
-  "order": 1,
+  "order": 2,
   "name": "Domino’s",
   "category": "Dining",
   "floor": "Upper Ground",
