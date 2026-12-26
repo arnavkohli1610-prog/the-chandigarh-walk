@@ -108,7 +108,7 @@
   "img": ""
  },
  "brands/karims": {
-  "order": 15,
+  "order": 14,
   "name": "Karim’s",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -293,7 +293,7 @@
   "img": ""
  },
  "brands/us-polo-assn": {
-  "order": 14,
+  "order": 15,
   "name": "U.S. Polo Assn.",
   "category": "Fashion",
   "floor": "Upper Ground and First Floor",
