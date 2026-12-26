@@ -156,7 +156,7 @@
   "img": ""
  },
  "brands/pizza-hut": {
-  "order": 19,
+  "order": 18,
   "name": "Pizza Hut",
   "category": "Dining",
   "floor": "Upper Ground",
@@ -216,7 +216,7 @@
   "img": ""
  },
  "brands/shree": {
-  "order": 18,
+  "order": 19,
   "name": "Shree",
   "category": "Fashion",
   "floor": "Upper Ground",
