@@ -93,6 +93,22 @@
   "why": "",
   "img": ""
  },
+ "brands/vero-moda": {
+  "order": 19,
+  "name": "Vero Moda",
+  "category": "Fashion",
+  "floor": "Upper Ground",
+  "unit": "Shop 21",
+  "logo": "img/up/my4auj97-9b43a357.png",
+  "intro": "Women’s fashion from the Danish group Bestseller.",
+  "offers": [
+   "Dresses",
+   "Tops and denim",
+   "Workwear"
+  ],
+  "why": "",
+  "img": ""
+ },
  "site/contact": {
   "phone": "+91 7450009700",
   "instagram": "https://www.instagram.com/thechandigarhwalk?fqnt=bWF0YjZ5YWxrYTdw&utm_source=qr"
