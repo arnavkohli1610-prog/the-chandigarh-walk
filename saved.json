@@ -15,6 +15,38 @@
   "why": "",
   "img": ""
  },
+ "brands/dominos": {
+  "order": 1,
+  "name": "Domino’s",
+  "category": "Dining",
+  "floor": "Upper Ground",
+  "unit": "Shops 01 and 02",
+  "logo": "img/l/dominos.webp",
+  "intro": "Pizza to eat in or take away.",
+  "offers": [
+   "Pizzas",
+   "Sides and desserts",
+   "Takeaway"
+  ],
+  "why": "",
+  "img": ""
+ },
+ "brands/haldirams": {
+  "order": 0,
+  "name": "Haldiram’s",
+  "category": "Dining",
+  "floor": "Block C, at the front",
+  "unit": "53 ft 6 in × 62 ft 6 in hall",
+  "logo": "img/l/haldirams.webp",
+  "intro": "Indian sweets, snacks and vegetarian meals. The business began in Bikaner in 1937.",
+  "offers": [
+   "Vegetarian meals",
+   "Sweets and gift boxes",
+   "Packed snacks for the road"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/louis-philippe": {
   "order": 21,
   "name": "Louis Philippe",
