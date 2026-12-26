@@ -112,7 +112,7 @@
   "img": ""
  },
  "brands/puma": {
-  "order": 7,
+  "order": 8,
   "name": "Puma",
   "category": "Sports",
   "floor": "To be confirmed",
@@ -217,7 +217,7 @@
   "img": ""
  },
  "brands/the-new-shop": {
-  "order": 8,
+  "order": 7,
   "name": "The New Shop",
   "category": "Everyday",
   "floor": "Upper Ground",
