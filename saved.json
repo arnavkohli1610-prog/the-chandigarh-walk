@@ -107,6 +107,22 @@
   "why": "",
   "img": ""
  },
+ "brands/karims": {
+  "order": 21,
+  "name": "Karim’s",
+  "category": "Dining",
+  "floor": "Lower Ground",
+  "unit": "Shops 19 and 20",
+  "logo": "img/l/karims.webp",
+  "intro": "Mughlai cooking from Old Delhi, since 1913.",
+  "offers": [
+   "Kebabs",
+   "Curries",
+   "Breads"
+  ],
+  "why": "",
+  "img": ""
+ },
  "brands/levis": {
   "order": 15,
   "name": "Levi’s",
@@ -124,7 +140,7 @@
   "img": ""
  },
  "brands/louis-philippe": {
-  "order": 21,
+  "order": 22,
   "name": "Louis Philippe",
   "category": "Fashion",
   "floor": "First Floor",
