@@ -124,7 +124,7 @@
   "img": ""
  },
  "brands/levis": {
-  "order": 16,
+  "order": 17,
   "name": "Levi’s",
   "category": "Fashion",
   "floor": "Upper Ground and First Floor",
@@ -341,7 +341,7 @@
   "img": ""
  },
  "brands/wow-momo": {
-  "order": 17,
+  "order": 16,
   "name": "Wow! Momo",
   "category": "Dining",
   "floor": "Lower Ground",
