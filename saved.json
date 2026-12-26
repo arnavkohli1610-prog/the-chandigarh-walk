@@ -156,7 +156,7 @@
   "img": ""
  },
  "brands/pizza-hut": {
-  "order": 18,
+  "order": 19,
   "name": "Pizza Hut",
   "category": "Dining",
   "floor": "Upper Ground",
@@ -341,7 +341,7 @@
   "img": ""
  },
  "brands/wow-momo": {
-  "order": 19,
+  "order": 18,
   "name": "Wow! Momo",
   "category": "Dining",
   "floor": "Lower Ground",
