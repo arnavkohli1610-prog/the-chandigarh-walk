@@ -1,6 +1,6 @@
 {
  "brands/adidas": {
-  "order": 9,
+  "order": 10,
   "name": "adidas",
   "category": "Sports",
   "floor": "Upper Ground and First Floor",
@@ -48,7 +48,7 @@
   "img": ""
  },
  "brands/chennai-maratha": {
-  "order": 11,
+  "order": 9,
   "name": "Chennai Maratha",
   "category": "Dining",
   "floor": "Lower Ground",
@@ -140,7 +140,7 @@
   "img": ""
  },
  "brands/puma": {
-  "order": 10,
+  "order": 11,
   "name": "Puma",
   "category": "Sports",
   "floor": "To be confirmed",
