@@ -1,6 +1,6 @@
 {
  "brands/adidas": {
-  "order": 7,
+  "order": 8,
   "name": "adidas",
   "category": "Sports",
   "floor": "Upper Ground and First Floor",
@@ -172,7 +172,7 @@
   "img": ""
  },
  "brands/shangz": {
-  "order": 8,
+  "order": 7,
   "name": "Shangz",
   "category": "Dining",
   "floor": "Lower Ground",
