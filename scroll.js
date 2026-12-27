@@ -35,7 +35,7 @@ const put=(el,o)=>{o=Math.round(o*1000)/1000;if(el._o!==o){el._o=o;el.style.opac
 const STEPS=[2,-22,7];let enter=0;
 function aim(){const p=pose(u);if(enter>0){const k=enter*(1-soft(0,.2,u));for(let i=0;i<3;i++)p[i]+=STEPS[i]*k}A.cam.position.copy(A.V(p[0],p[1],p[2]));A.ctl.target.copy(A.V(p[3],p[4],p[5]));const f=A.fitFov(p[6]);if(Math.abs(A.cam.fov-f)>.002){A.cam.fov=f;A.cam.updateProjectionMatrix()}A.cam.lookAt(A.ctl.target);A.redraw()}
 /* the symbol's code comes in once the model is up and running */
-function symbol(){if(asked)return;asked=1;const s=document.createElement('script');s.src='dots.js';const no=()=>{lost=true;wake()};s.onerror=no;s.onload=()=>window.TCWDots?TCWDots.ready.then(()=>{sym=TCWDots;wake()},no):no();document.head.append(s)}
+function symbol(){if(asked)return;asked=1;const s=document.createElement('script');s.src='dots.js'+(window.TCW_V||'');const no=()=>{lost=true;wake()};s.onerror=no;s.onload=()=>window.TCWDots?TCWDots.ready.then(()=>{sym=TCWDots;wake()},no):no();document.head.append(s)}
 /* The name stands in the evening sky behind the street, so roofs and trees cross in front of the letters. It is fixed out there: the camera flies in underneath and it fades.
    It belongs to the street: nothing is written on the loading screen, and as that lifts the name comes up from behind the roofs. */
 let word=null,lit=0,rise=1;const NAME={at:285,sink:-.10,wide:-.46};

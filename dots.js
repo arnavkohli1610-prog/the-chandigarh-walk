@@ -5,7 +5,7 @@
 const T = THREE, cv = document.getElementById('dots'), host = cv, phone = matchMedia('(pointer:coarse)').matches;
 const less = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm'); let still = less(); addEventListener('tcwcalm', () => { still = less(); });
 /* structured dots need far fewer of them than noise does: every one sits on an edge, a panel or a window */
-const MAX = phone ? {symbol: 460000, dust: 60000, dunes: 150000} : {symbol: 900000, dust: 110000, dunes: 300000};
+const weak = window.TCW_TINY ? 2 : window.TCW_Q === 'low' ? 1 : 0, MAX = weak === 2 ? {symbol: 130000, dust: 16000, dunes: 36000} : weak ? {symbol: 230000, dust: 28000, dunes: 70000} : phone ? {symbol: 460000, dust: 60000, dunes: 150000} : {symbol: 900000, dust: 110000, dunes: 300000};
 const PULL = 4.8;   // how eagerly the dots follow the scroll
 let form = 0, vel = 0, told = 0, amt = 0, on = false, asleep = false;               // form: how far the dots have come together, 0 to 1. amt: where the scroll wants it
 const R = new T.WebGLRenderer({canvas: cv, antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance'});
@@ -177,14 +177,14 @@ const front = veil(`void main(){float m=texture2D(air,v*.5+.5).a;if(m<.004)disca
   m.frustumCulled = false; m.renderOrder = 6; scene.add(m); }
 
 /* ---- as many dots as this device can move smoothly ---- */
-let level = phone ? .78 : .7, top = 1, slow = 0, frames = 0, sum = 0, dens = 1, ground = 1;
+let level = weak ? .85 : phone ? .78 : .7, top = 1, slow = 0, frames = 0, sum = 0, dens = 1, ground = 1; const least = weak === 2 ? .5 : weak ? .6 : .16;
 function amount() {
   for (const p of parts) { p.m.geometry.setDrawRange(0, Math.round(p.n * level)); p.m.material.uniforms.thin.value = p.share * (p.kind === 'dunes' ? ground * 300000 : dens * (p.kind === 'dust' ? 110000 : 150000)) / (p.n * Math.pow(level, .8)); }
 }
 function judge(ms) {
   if (window.__hold === false) { frames = sum = 0; return; }                          // while the street is still being drawn behind, slow pictures are not the dots' doing
-  if (ms > 250) return; sum += ms; if (++frames < 30) return; const avg = sum / frames; frames = 0; sum = 0;
-  if (avg > 22 && level > .16) { top = level * .85; level = Math.max(.16, level * .66); amount(); }
+  if (ms > 1500) return; sum += Math.min(ms, 400); /* a very slow device cannot wait for thirty pictures */if (++frames < 30 && !(frames > 7 && sum > frames * 55)) return; const avg = sum / frames; frames = 0; sum = 0;
+  if (avg > 22 && level > least) { top = level * .85; level = Math.max(least, level * .66); amount(); }
   else if (avg < 17.6 && level < top) { level = Math.min(top, level * 1.2); amount(); }
 }
 
@@ -192,7 +192,7 @@ function judge(ms) {
 let W = 0, H = 0;
 function size() {
   const w = host.clientWidth, h = host.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h;
-  const dpr = Math.min(devicePixelRatio || 1, 2.5), a = w / h, tall = a < 1; R.setPixelRatio(dpr); R.setSize(w, h, false); mist.setSize(Math.ceil(w * dpr / 5), Math.ceil(h * dpr / 5)); AIR.air.value = mist.texture;
+  const dpr = Math.min(devicePixelRatio || 1, weak === 2 ? 1.25 : weak ? 1.5 : 2.5), a = w / h, tall = a < 1; R.setPixelRatio(dpr); R.setSize(w, h, false); mist.setSize(Math.ceil(w * dpr / 5), Math.ceil(h * dpr / 5)); AIR.air.value = mist.texture;
   const see = Math.max(10.1 / (tall ? .44 : .47), 12.6 / (a * .90)), dist = see / 2 / Math.tan(18 * Math.PI / 180);
   cam.aspect = a; cam.position.set(0, dist * .25, dist * .97); cam.lookAt(0, tall ? -3.9 : -3.1, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   AIR.asp.value = a; AIR.mid.value.set(0, new T.Vector3(0, 0, 0).project(cam).y); U.far.value = dist; U.px.value = dpr; U.spread.value.set(Math.tan(18 * Math.PI / 180) * a, 1); U.half_.value.set(see / 2 * a, see / 2);
